@@ -43,6 +43,13 @@ header.top{
 .wordmark{
   display:flex; align-items:center; gap:10px;
 }
+.wordmark > div:nth-of-type(1){ flex:1; }
+.auth-btn{
+  background: rgba(241,228,200,0.08); border: 1px solid var(--line); color: var(--paper);
+  font-family:'Space Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.5px;
+  padding: 8px 12px; border-radius: 20px; cursor:pointer; flex-shrink:0;
+}
+.auth-btn[data-signed-in="true"]{ color: var(--mustard); border-color: var(--mustard); }
 .wordmark svg{ width:34px; height:34px; flex-shrink:0; }
 .wordmark h1{
   font-size: 26px; font-weight:700; letter-spacing: 0.5px; margin:0;
@@ -177,7 +184,7 @@ nav.tabbar{
   display:block; font-family:'Space Mono',monospace; font-size:10.5px; text-transform:uppercase;
   letter-spacing:0.8px; color: var(--mustard); margin-bottom:7px;
 }
-.field input[type=text], .field input[type=date], .field textarea{
+.field input[type=text], .field input[type=date], .field input[type=password], .field textarea{
   width:100%; background: var(--paper-light); border:1px solid var(--line); border-radius:10px;
   padding: 12px 13px; font-family:'Nunito Sans',sans-serif; font-size:15px; color: var(--ink);
 }
@@ -257,6 +264,7 @@ nav.tabbar{
       <h1>MAKookie</h1>
       <span class="tag">field notes on every cookie tried</span>
     </div>
+    <button id="authBtn" class="auth-btn" data-signed-in="false">Sign in</button>
   </div>
   <div class="stat-strip">
     <div><b id="statCount">0</b>logged</div>
@@ -320,6 +328,27 @@ nav.tabbar{
     Map
   </button>
 </nav>
+
+<!-- LOGIN OVERLAY -->
+<div class="overlay" id="loginOverlay">
+  <div class="overlay-header">
+    <h2>Sign In</h2>
+    <button class="icon-btn" id="closeLogin">✕</button>
+  </div>
+  <div class="overlay-body">
+    <p style="font-size:13px; color:rgba(241,228,200,0.6); margin-top:0;">Only the owner's account can add, edit, or delete cookies. Everyone else can still browse the Wall and Map.</p>
+    <div class="field">
+      <label>Email</label>
+      <input type="text" id="loginEmail" placeholder="you@example.com" autocomplete="username">
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <div id="loginError" style="color:var(--cherry); font-size:13px; margin-bottom:6px;"></div>
+    <button class="primary-btn" id="loginSubmit">Sign in</button>
+  </div>
+</div>
 
 <!-- ADD OVERLAY -->
 <div class="overlay" id="addOverlay">
@@ -387,61 +416,110 @@ nav.tabbar{
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
+import {
+  getFirestore, collection, doc, setDoc, deleteDoc, getDocs
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+import {
+  getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
+
+/* ============================================================
+   Your Firebase config. These values are meant to be public —
+   security is enforced by your Firestore rules, not by hiding
+   this object.
+   ============================================================ */
+const firebaseConfig = {
+  apiKey: "AIzaSyDC50C2Tu6Ie1BpsNhU3pgvzz3yEReQyY0",
+  authDomain: "makookie-17257.firebaseapp.com",
+  projectId: "makookie-17257",
+  storageBucket: "makookie-17257.firebasestorage.app",
+  messagingSenderId: "118217251628",
+  appId: "1:118217251628:web:0ede33c3c5c8100333ea89"
+};
+
+const fbApp = initializeApp(firebaseConfig);
+const db = getFirestore(fbApp);
+const auth = getAuth(fbApp);
+
 const CATEGORIES = ["Joy","Taste","Texture","Appearance","Consistency","Creativity"];
-
-/* Change this to your own PIN. Anyone who opens this link can view the Wall
-   and Map, but adding/editing/deleting a cookie asks for this PIN first.
-   Note: this is a light deterrent, not real security — the PIN lives in this
-   file's source, so it can be found by anyone who inspects the page. Don't
-   rely on it to protect anything sensitive. */
-const OWNER_PIN = "mak1732";
-let isUnlocked = false;
-
-function requirePin(onSuccess){
-  if(isUnlocked){ onSuccess(); return; }
-  const entered = prompt("Enter your PIN to add or edit a cookie:");
-  if(entered === null) return; // cancelled
-  if(entered === OWNER_PIN){
-    isUnlocked = true;
-    onSuccess();
-  } else {
-    alert("Incorrect PIN.");
-  }
-}
 
 let entries = [];
 let pendingPhotos = { pre:null, cookie:null, post:null };
 let pendingLoc = { lat:null, lng:null };
 let leafletMap = null;
 let mapMarkersLayer = null;
+let pendingAction = null; // action waiting on a successful sign-in
 
 function uid(){ return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
 
-/* ---------- storage ---------- */
-/* Entries live in SHARED storage so anyone who opens this link can view the
-   Wall and Map. Only people who know OWNER_PIN (set below) can add, edit, or
-   delete — see requirePin(). */
+/* ---------- auth gate ----------
+   Anyone who opens the page can view the Wall and Map. Adding, editing, or
+   deleting a cookie requires being signed in as the one account you create
+   for yourself in Firebase Authentication. */
+function requireAuth(onSuccess){
+  if(auth.currentUser){ onSuccess(); return; }
+  pendingAction = onSuccess;
+  document.getElementById('loginError').textContent = '';
+  document.getElementById('loginOverlay').classList.add('show');
+}
+
+onAuthStateChanged(auth, (user)=>{
+  const authBtn = document.getElementById('authBtn');
+  if(user){
+    authBtn.textContent = 'Sign out';
+    authBtn.dataset.signedIn = 'true';
+  } else {
+    authBtn.textContent = 'Sign in';
+    authBtn.dataset.signedIn = 'false';
+  }
+});
+
+document.getElementById('authBtn').addEventListener('click', ()=>{
+  if(auth.currentUser){
+    signOut(auth);
+  } else {
+    pendingAction = null;
+    document.getElementById('loginError').textContent = '';
+    document.getElementById('loginOverlay').classList.add('show');
+  }
+});
+document.getElementById('closeLogin').addEventListener('click', ()=>{
+  document.getElementById('loginOverlay').classList.remove('show');
+});
+document.getElementById('loginSubmit').addEventListener('click', async ()=>{
+  const email = document.getElementById('loginEmail').value.trim();
+  const pw = document.getElementById('loginPassword').value;
+  const errEl = document.getElementById('loginError');
+  errEl.textContent = '';
+  if(!email || !pw){ errEl.textContent = 'Enter your email and password.'; return; }
+  try{
+    await signInWithEmailAndPassword(auth, email, pw);
+    document.getElementById('loginOverlay').classList.remove('show');
+    document.getElementById('loginEmail').value = '';
+    document.getElementById('loginPassword').value = '';
+    if(pendingAction){ const a = pendingAction; pendingAction = null; a(); }
+  }catch(e){
+    errEl.textContent = 'Wrong email or password.';
+  }
+});
+
+/* ---------- storage (Firestore) ---------- */
 async function loadAllEntries(){
   entries = [];
-  let listRes;
-  try{ listRes = await window.storage.list('entries:', true); }catch(e){ listRes = null; }
-  if(!listRes || !listRes.keys) return;
-  for(const key of listRes.keys){
-    try{
-      const r = await window.storage.get(key, true);
-      if(r && r.value) entries.push(JSON.parse(r.value));
-    }catch(e){ /* skip missing */ }
-  }
+  const snap = await getDocs(collection(db, 'entries'));
+  snap.forEach(docSnap => entries.push(docSnap.data()));
   entries.sort((a,b)=> (b.date||'').localeCompare(a.date||''));
 }
 
 async function persistEntry(entry){
-  await window.storage.set('entries:' + entry.id, JSON.stringify(entry), true);
+  await setDoc(doc(db, 'entries', entry.id), entry);
 }
 async function removeEntry(id){
-  await window.storage.delete('entries:' + id, true);
+  await deleteDoc(doc(db, 'entries', id));
 }
+
 
 /* ---------- image compression ---------- */
 function compressImage(file, maxDim=800, quality=0.7){
@@ -557,7 +635,7 @@ function tryGetLocation(){
 }
 
 document.getElementById('tabAdd').addEventListener('click', ()=>{
-  requirePin(()=>{
+  requireAuth(()=>{
     resetAddForm();
     document.getElementById('addOverlay').classList.add('show');
   });
@@ -739,7 +817,7 @@ function openDetail(id){
     <button class="ghost-btn" id="deleteBtn">Delete this entry</button>
   `;
   document.getElementById('deleteBtn').addEventListener('click', ()=>{
-    requirePin(async ()=>{
+    requireAuth(async ()=>{
       if(confirm('Delete this cookie entry? This cannot be undone.')){
         await removeEntry(entry.id);
         entries = entries.filter(e=>e.id!==entry.id);
