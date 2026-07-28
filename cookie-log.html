@@ -7,7 +7,6 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Space+Mono:wght@400;700&family=Nunito+Sans:wght@400;600;700;800&display=swap');
-
 :root{
   --ink:#2B2420;
   --ink-soft:#3B3229;
@@ -32,7 +31,6 @@ body{
 }
 .mono{font-family:'Space Mono', monospace;}
 h1,h2,h3,.display{font-family:'Fraunces', serif;}
-
 /* ---------- Header ---------- */
 header.top{
   padding: 22px 18px 14px;
@@ -64,16 +62,13 @@ header.top{
   color: rgba(241,228,200,0.6); text-transform:uppercase; letter-spacing:0.5px;
 }
 .stat-strip b{ color: var(--mustard); font-size:14px; display:block; font-family:'Fraunces',serif; }
-
 main{ padding: 16px; max-width: 640px; margin: 0 auto; }
-
 /* ---------- Empty states ---------- */
 .empty{
   text-align:center; padding: 60px 20px; color: rgba(241,228,200,0.55);
 }
 .empty .display{ font-size:20px; color:var(--paper); margin-bottom:6px; }
 .empty p{ font-size:14px; line-height:1.5; margin:0; }
-
 /* ---------- Wall stats panel ---------- */
 .stats-panel{
   background: var(--paper-light); color: var(--ink); border-radius:16px; padding:16px;
@@ -99,7 +94,6 @@ main{ padding: 16px; max-width: 640px; margin: 0 auto; }
 }
 .stat-tile-value{ font-family:'Fraunces',serif; font-weight:600; font-size:15px; line-height:1.25; }
 .stat-tile-sub{ font-family:'Space Mono',monospace; font-size:11px; color: var(--cherry); margin-top:2px; }
-
 /* ---------- Wall / grid ---------- */
 .grid{
   display:grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
@@ -127,7 +121,6 @@ main{ padding: 16px; max-width: 640px; margin: 0 auto; }
   transform: rotate(-6deg);
 }
 .badge-score.ribbon{ background: var(--cherry); color: var(--paper-light); }
-
 /* ---------- Map ---------- */
 #mapView{ display:none; }
 #leafletMap{ width:100%; height: calc(100vh - 190px); border-radius: 14px; overflow:hidden; border:1px solid var(--line); }
@@ -137,7 +130,6 @@ main{ padding: 16px; max-width: 640px; margin: 0 auto; }
 .map-popup img{ width:100%; height:90px; object-fit:cover; border-radius:6px; margin-bottom:6px; }
 .map-popup .store{ font-family:'Fraunces',serif; font-weight:700; font-size:13px; }
 .map-popup .score{ font-family:'Space Mono',monospace; font-size:11px; color:var(--cherry); }
-
 /* ---------- Bottom nav ---------- */
 nav.tabbar{
   position:fixed; bottom:0; left:0; right:0; z-index: 30;
@@ -158,7 +150,6 @@ nav.tabbar{
   box-shadow: 0 4px 10px rgba(198,67,43,0.4); font-size:0;
 }
 .tab.add svg{ width:26px; height:26px; }
-
 /* ---------- Overlay panels (Add / Detail) ---------- */
 .overlay{
   position:fixed; inset:0; background: var(--ink); z-index:40; overflow-y:auto;
@@ -177,7 +168,6 @@ nav.tabbar{
   cursor:pointer; font-size:18px;
 }
 .overlay-body{ padding: 18px; max-width:600px; margin:0 auto; }
-
 /* form */
 .field{ margin-bottom:18px; }
 .field label{
@@ -189,7 +179,6 @@ nav.tabbar{
   padding: 12px 13px; font-family:'Nunito Sans',sans-serif; font-size:15px; color: var(--ink);
 }
 .field textarea{ min-height:70px; resize:vertical; }
-
 .photo-row{ display:grid; grid-template-columns: repeat(3,1fr); gap:10px; }
 .photo-tile{
   aspect-ratio:1/1; border-radius:12px; border:1.5px dashed rgba(241,228,200,0.35);
@@ -199,7 +188,6 @@ nav.tabbar{
 .photo-tile img{ width:100%; height:100%; object-fit:cover; }
 .photo-tile span{ font-family:'Space Mono',monospace; font-size:9.5px; text-transform:uppercase; letter-spacing:0.5px; color: rgba(241,228,200,0.55); text-align:center; padding:0 4px;}
 .photo-tile .plus{ font-size:22px; color: var(--mustard); }
-
 .rating-row{ display:flex; align-items:center; justify-content:space-between; padding: 10px 0; border-bottom:1px solid var(--line); }
 .rating-row .rname{ font-size:14px; }
 .dots{ display:flex; gap:6px; }
@@ -208,7 +196,6 @@ nav.tabbar{
   background:none; cursor:pointer;
 }
 .dot.filled{ background: var(--mustard); border-color: var(--mustard); }
-
 .primary-btn{
   width:100%; background: var(--cherry); color: var(--paper-light); border:none; border-radius:12px;
   padding:15px; font-family:'Fraunces',serif; font-weight:600; font-size:16px; cursor:pointer; margin-top:8px;
@@ -217,7 +204,6 @@ nav.tabbar{
   width:100%; background:none; color: rgba(241,228,200,0.6); border:1px solid var(--line); border-radius:12px;
   padding:13px; font-family:'Nunito Sans',sans-serif; font-size:14px; cursor:pointer; margin-top:10px;
 }
-
 /* Detail / ticket */
 .ticket{
   background: var(--paper-light); color: var(--ink); border-radius:16px; padding:0; overflow:hidden;
@@ -243,12 +229,10 @@ nav.tabbar{
 .rbar-track{ height:7px; background: rgba(43,36,32,0.1); border-radius:5px; overflow:hidden; }
 .rbar-fill{ height:100%; background: var(--mustard); border-radius:5px; }
 .notes{ margin-top:16px; font-size:14px; line-height:1.5; color: rgba(43,36,32,0.8); }
-
 .loading-msg{ text-align:center; padding:40px; color: rgba(241,228,200,0.5); font-family:'Space Mono',monospace; font-size:12px; }
 </style>
 </head>
 <body>
-
 <header class="top">
   <div class="wordmark">
     <svg viewBox="0 0 48 48" fill="none">
@@ -272,14 +256,12 @@ nav.tabbar{
     <div><b id="statBest">–</b>top pick</div>
   </div>
 </header>
-
 <main>
   <div id="wallView">
     <div id="wallEmpty" class="empty" style="display:none;">
       <div class="display">No cookies logged yet</div>
       <p>Tap the red + below to score your first one.</p>
     </div>
-
     <div id="statsPanel" class="stats-panel" style="display:none;">
       <div class="stats-title">Pace</div>
       <div class="pace-row"><span>This week</span><span class="mono" id="weekCount">0</span></div>
@@ -288,7 +270,6 @@ nav.tabbar{
       <div class="bar-track"><div class="bar-fill" id="monthBar"></div></div>
       <div class="pace-row"><span>This year</span><span class="mono" id="yearCount">0</span></div>
       <div class="bar-track"><div class="bar-fill" id="yearBar"></div></div>
-
       <div class="stats-row-two">
         <div class="stat-tile">
           <div class="stat-tile-label">Most common</div>
@@ -302,10 +283,8 @@ nav.tabbar{
         </div>
       </div>
     </div>
-
     <div id="grid" class="grid"></div>
   </div>
-
   <div id="mapView">
     <div id="mapEmpty" class="empty" style="display:none;">
       <div class="display">No pinned cookies yet</div>
@@ -314,7 +293,6 @@ nav.tabbar{
     <div id="leafletMap"></div>
   </div>
 </main>
-
 <nav class="tabbar">
   <button class="tab active" id="tabWall">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
@@ -328,7 +306,6 @@ nav.tabbar{
     Map
   </button>
 </nav>
-
 <!-- LOGIN OVERLAY -->
 <div class="overlay" id="loginOverlay">
   <div class="overlay-header">
@@ -349,7 +326,6 @@ nav.tabbar{
     <button class="primary-btn" id="loginSubmit">Sign in</button>
   </div>
 </div>
-
 <!-- ADD OVERLAY -->
 <div class="overlay" id="addOverlay">
   <div class="overlay-header">
@@ -374,7 +350,6 @@ nav.tabbar{
       <input type="file" accept="image/*" id="inputCookie" hidden>
       <input type="file" accept="image/*" id="inputPost" hidden>
     </div>
-
     <div class="field">
       <label>Store</label>
       <input type="text" id="fieldStore" placeholder="e.g. Levain Bakery">
@@ -391,21 +366,17 @@ nav.tabbar{
       <label>Location <span id="locStatus" class="mono" style="opacity:0.5;font-size:10px;"></span></label>
       <input type="text" id="fieldLocation" placeholder="auto-filled from GPS, editable">
     </div>
-
     <div class="field">
       <label>Ratings</label>
       <div id="ratingsContainer"></div>
     </div>
-
     <div class="field">
       <label>Notes</label>
       <textarea id="fieldNotes" placeholder="anything worth remembering..."></textarea>
     </div>
-
     <button class="primary-btn" id="saveEntry">Save cookie</button>
   </div>
 </div>
-
 <!-- DETAIL OVERLAY -->
 <div class="overlay" id="detailOverlay">
   <div class="overlay-header">
@@ -414,7 +385,6 @@ nav.tabbar{
   </div>
   <div class="overlay-body" id="detailBody"></div>
 </div>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
@@ -424,7 +394,6 @@ import {
 import {
   getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
-
 /* ============================================================
    Your Firebase config. These values are meant to be public —
    security is enforced by your Firestore rules, not by hiding
@@ -438,22 +407,18 @@ const firebaseConfig = {
   messagingSenderId: "118217251628",
   appId: "1:118217251628:web:0ede33c3c5c8100333ea89"
 };
-
 const fbApp = initializeApp(firebaseConfig);
 const db = getFirestore(fbApp);
 const auth = getAuth(fbApp);
-
-const CATEGORIES = ["Joy","Taste","Texture","Appearance","Consistency","Creativity"];
-
+const CATEGORIES = ["Joy","Taste","Texture","Appearance","Consistency","Creativity","Value"];
 let entries = [];
 let pendingPhotos = { pre:null, cookie:null, post:null };
 let pendingLoc = { lat:null, lng:null };
 let leafletMap = null;
 let mapMarkersLayer = null;
 let pendingAction = null; // action waiting on a successful sign-in
-
+let editingId = null;
 function uid(){ return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
-
 /* ---------- auth gate ----------
    Anyone who opens the page can view the Wall and Map. Adding, editing, or
    deleting a cookie requires being signed in as the one account you create
@@ -464,7 +429,6 @@ function requireAuth(onSuccess){
   document.getElementById('loginError').textContent = '';
   document.getElementById('loginOverlay').classList.add('show');
 }
-
 onAuthStateChanged(auth, (user)=>{
   const authBtn = document.getElementById('authBtn');
   if(user){
@@ -475,7 +439,6 @@ onAuthStateChanged(auth, (user)=>{
     authBtn.dataset.signedIn = 'false';
   }
 });
-
 document.getElementById('authBtn').addEventListener('click', ()=>{
   if(auth.currentUser){
     signOut(auth);
@@ -504,7 +467,6 @@ document.getElementById('loginSubmit').addEventListener('click', async ()=>{
     errEl.textContent = 'Wrong email or password.';
   }
 });
-
 /* ---------- storage (Firestore) ---------- */
 async function loadAllEntries(){
   entries = [];
@@ -512,15 +474,12 @@ async function loadAllEntries(){
   snap.forEach(docSnap => entries.push(docSnap.data()));
   entries.sort((a,b)=> (b.date||'').localeCompare(a.date||''));
 }
-
 async function persistEntry(entry){
   await setDoc(doc(db, 'entries', entry.id), entry);
 }
 async function removeEntry(id){
   await deleteDoc(doc(db, 'entries', id));
 }
-
-
 /* ---------- image compression ---------- */
 function compressImage(file, maxDim=800, quality=0.7){
   return new Promise((resolve, reject)=>{
@@ -544,7 +503,6 @@ function compressImage(file, maxDim=800, quality=0.7){
     reader.readAsDataURL(file);
   });
 }
-
 /* ---------- ratings UI ---------- */
 function buildRatingsInputs(){
   const c = document.getElementById('ratingsContainer');
@@ -568,7 +526,6 @@ function buildRatingsInputs(){
     });
   });
 }
-
 function scoreOf(entry){
   const vals = CATEGORIES.map(c => entry.ratings[c] || 0);
   const avg = vals.reduce((a,b)=>a+b,0) / vals.length; // out of 5
@@ -580,7 +537,6 @@ function tierLabel(score){
   if(score >= 5) return "EDIBLE EFFORT";
   return "BACK TO THE DRAWING BOARD";
 }
-
 /* ---------- photo tiles ---------- */
 function wirePhotoTile(tileId, inputId, key){
   const tile = document.getElementById(tileId);
@@ -597,9 +553,9 @@ function wirePhotoTile(tileId, inputId, key){
 wirePhotoTile('tilePre','inputPre','pre');
 wirePhotoTile('tileCookie','inputCookie','cookie');
 wirePhotoTile('tilePost','inputPost','post');
-
 /* ---------- add overlay ---------- */
 function resetAddForm(){
+  editingId = null;
   pendingPhotos = { pre:null, cookie:null, post:null };
   pendingLoc = { lat:null, lng:null };
   document.getElementById('tilePre').innerHTML = '<div class="plus">＋</div><span>Pre selfie</span>';
@@ -614,7 +570,28 @@ function resetAddForm(){
   buildRatingsInputs();
   tryGetLocation();
 }
-
+function openEditForm(entry){
+  editingId = entry.id;
+  pendingPhotos = { ...entry.photos };
+  pendingLoc = { lat: entry.lat, lng: entry.lng };
+  document.getElementById('tilePre').innerHTML = entry.photos.pre ? `<img src="${entry.photos.pre}">` : '<div class="plus">＋</div><span>Pre selfie</span>';
+  document.getElementById('tileCookie').innerHTML = entry.photos.cookie ? `<img src="${entry.photos.cookie}">` : '<div class="plus">＋</div><span>The cookie</span>';
+  document.getElementById('tilePost').innerHTML = entry.photos.post ? `<img src="${entry.photos.post}">` : '<div class="plus">＋</div><span>Post selfie</span>';
+  document.getElementById('fieldStore').value = entry.store;
+  document.getElementById('fieldType').value = entry.type;
+  document.getElementById('fieldNotes').value = entry.notes || '';
+  document.getElementById('fieldLocation').value = entry.location || '';
+  document.getElementById('fieldDate').value = entry.date;
+  buildRatingsInputs();
+  CATEGORIES.forEach(cat=>{
+    const v = entry.ratings[cat] || 0;
+    window.currentRatings[cat] = v;
+    document.querySelectorAll(`.dot[data-cat="${cat}"]`).forEach(d=>{
+      d.classList.toggle('filled', parseInt(d.dataset.val) <= v);
+    });
+  });
+  document.getElementById('addOverlay').classList.add('show');
+}
 function tryGetLocation(){
   const statusEl = document.getElementById('locStatus');
   if(!navigator.geolocation){ statusEl.textContent = '(unavailable)'; return; }
@@ -633,7 +610,6 @@ function tryGetLocation(){
     }catch(e){ /* ignore, keep coords only */ }
   }, ()=>{ statusEl.textContent = '(denied)'; }, { timeout:8000 });
 }
-
 document.getElementById('tabAdd').addEventListener('click', ()=>{
   requireAuth(()=>{
     resetAddForm();
@@ -643,7 +619,6 @@ document.getElementById('tabAdd').addEventListener('click', ()=>{
 document.getElementById('closeAdd').addEventListener('click', ()=>{
   document.getElementById('addOverlay').classList.remove('show');
 });
-
 document.getElementById('saveEntry').addEventListener('click', async ()=>{
   const store = document.getElementById('fieldStore').value.trim();
   const type = document.getElementById('fieldType').value.trim();
@@ -654,17 +629,22 @@ document.getElementById('saveEntry').addEventListener('click', async ()=>{
   const btn = document.getElementById('saveEntry');
   btn.textContent = 'Saving...'; btn.disabled = true;
   const entry = {
-    id: uid(),
-    store, type,
-    date: document.getElementById('fieldDate').value || new Date().toISOString().slice(0,10),
-    location: document.getElementById('fieldLocation').value.trim(),
-    lat: pendingLoc.lat, lng: pendingLoc.lng,
-    photos: { pre: pendingPhotos.pre, cookie: pendingPhotos.cookie, post: pendingPhotos.post },
-    ratings: { ...window.currentRatings },
-    notes: document.getElementById('fieldNotes').value.trim()
-  };
-  await persistEntry(entry);
+  id: editingId || uid(),
+  store, type,
+  date: document.getElementById('fieldDate').value || new Date().toISOString().slice(0,10),
+  location: document.getElementById('fieldLocation').value.trim(),
+  lat: pendingLoc.lat, lng: pendingLoc.lng,
+  photos: { pre: pendingPhotos.pre, cookie: pendingPhotos.cookie, post: pendingPhotos.post },
+  ratings: { ...window.currentRatings },
+  notes: document.getElementById('fieldNotes').value.trim()
+};
+await persistEntry(entry);
+if(editingId){
+  entries = entries.map(e => e.id === editingId ? entry : e);
+  editingId = null;
+} else {
   entries.unshift(entry);
+}
   btn.textContent = 'Save cookie'; btn.disabled = false;
   document.getElementById('addOverlay').classList.remove('show');
   renderWall();
@@ -672,7 +652,6 @@ document.getElementById('saveEntry').addEventListener('click', async ()=>{
   renderWallStats();
   refreshMapIfVisible();
 });
-
 /* ---------- wall ---------- */
 function renderWall(){
   const grid = document.getElementById('grid');
@@ -696,11 +675,9 @@ function renderWall(){
     grid.appendChild(card);
   });
 }
-
 function escapeHtml(s){
   const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML;
 }
-
 function renderStats(){
   document.getElementById('statCount').textContent = entries.length;
   if(entries.length === 0){
@@ -714,7 +691,6 @@ function renderStats(){
   const best = entries[scores.indexOf(Math.max(...scores))];
   document.getElementById('statBest').textContent = best.store.length > 14 ? best.store.slice(0,13)+'…' : best.store;
 }
-
 function startOfWeek(d){
   const date = new Date(d);
   const day = date.getDay(); // 0=Sun
@@ -723,17 +699,14 @@ function startOfWeek(d){
   date.setHours(0,0,0,0);
   return date;
 }
-
 function renderWallStats(){
   const panel = document.getElementById('statsPanel');
   if(entries.length === 0){ panel.style.display = 'none'; return; }
   panel.style.display = 'block';
-
   const now = new Date();
   const wkStart = startOfWeek(now);
   const monthKey = now.getFullYear() + '-' + now.getMonth();
   const yearKey = now.getFullYear();
-
   let weekCount=0, monthCount=0, yearCount=0;
   entries.forEach(e=>{
     const d = new Date(e.date + 'T00:00:00');
@@ -742,7 +715,6 @@ function renderWallStats(){
     if((d.getFullYear()+'-'+d.getMonth()) === monthKey) monthCount++;
     if(d.getFullYear() === yearKey) yearCount++;
   });
-
   document.getElementById('weekCount').textContent = weekCount;
   document.getElementById('monthCount').textContent = monthCount;
   document.getElementById('yearCount').textContent = yearCount;
@@ -750,7 +722,6 @@ function renderWallStats(){
   document.getElementById('weekBar').style.width = (weekCount/maxCount*100) + '%';
   document.getElementById('monthBar').style.width = (monthCount/maxCount*100) + '%';
   document.getElementById('yearBar').style.width = (yearCount/maxCount*100) + '%';
-
   // most common cookie type (normalize by trimmed lowercase, display most frequent original casing)
   const typeCounts = {};
   entries.forEach(e=>{
@@ -768,7 +739,6 @@ function renderWallStats(){
     document.getElementById('commonCookie').textContent = '–';
     document.getElementById('commonCookieSub').textContent = '';
   }
-
   // highest rated cookie
   const scores = entries.map(scoreOf);
   const topIdx = scores.indexOf(Math.max(...scores));
@@ -778,7 +748,6 @@ function renderWallStats(){
   const topTile = document.getElementById('topCookieTile');
   topTile.onclick = () => openDetail(topEntry.id);
 }
-
 /* ---------- detail ---------- */
 function openDetail(id){
   const entry = entries.find(e=>e.id===id);
@@ -794,13 +763,11 @@ function openDetail(id){
         <div class="type">${escapeHtml(entry.type)}</div>
         <div class="date">${entry.date}${entry.location ? ' · ' + escapeHtml(entry.location) : ''}</div>
         <div class="stamp">${score}/10 — ${tierLabel(score)}</div>
-
         ${(entry.photos.pre || entry.photos.post) ? `
         <div class="selfie-pair">
           ${entry.photos.pre ? `<figure><img src="${entry.photos.pre}"><figcaption>Before</figcaption></figure>` : '<div></div>'}
           ${entry.photos.post ? `<figure><img src="${entry.photos.post}"><figcaption>After</figcaption></figure>` : '<div></div>'}
         </div>` : ''}
-
         <div class="rating-bars">
           ${CATEGORIES.map(cat=>{
             const v = entry.ratings[cat] || 0;
@@ -810,10 +777,10 @@ function openDetail(id){
             </div>`;
           }).join('')}
         </div>
-
         ${entry.notes ? `<div class="notes">${escapeHtml(entry.notes)}</div>` : ''}
       </div>
     </div>
+    <button class="primary-btn" id="editBtn" style="margin-bottom:10px;">Edit this cookie</button>
     <button class="ghost-btn" id="deleteBtn">Delete this entry</button>
   `;
   document.getElementById('deleteBtn').addEventListener('click', ()=>{
@@ -826,12 +793,18 @@ function openDetail(id){
       }
     });
   });
+  document.getElementById('editBtn').addEventListener('click', ()=>{
+  requireAuth(()=>{
+    document.getElementById('detailOverlay').classList.remove('show');
+    openEditForm(entry);
+  });
+});
   document.getElementById('detailOverlay').classList.add('show');
 }
 document.getElementById('closeDetail').addEventListener('click', ()=>{
   document.getElementById('detailOverlay').classList.remove('show');
 });
-
+window.openDetail = openDetail;
 /* ---------- map ---------- */
 function initMap(){
   if(leafletMap) return;
@@ -841,7 +814,6 @@ function initMap(){
   }).addTo(leafletMap);
   mapMarkersLayer = L.layerGroup().addTo(leafletMap);
 }
-
 function renderMap(){
   initMap();
   mapMarkersLayer.clearLayers();
@@ -860,7 +832,7 @@ function renderMap(){
     const marker = L.marker([entry.lat, entry.lng], { icon }).addTo(mapMarkersLayer);
     const score = scoreOf(entry);
     marker.bindPopup(`
-      <div class="map-popup">
+      <div class="map-popup" onclick="window.openDetail('${entry.id}')" style="cursor:pointer;">
         ${thumb ? `<img src="${thumb}">` : ''}
         <div class="store">${escapeHtml(entry.store)}</div>
         <div class="score">${score}/10 · ${escapeHtml(entry.type)}</div>
@@ -872,13 +844,11 @@ function renderMap(){
   if(bounds.length === 1){ leafletMap.setView(bounds[0], 13); }
   else { leafletMap.fitBounds(bounds, { padding:[30,30] }); }
 }
-
 function refreshMapIfVisible(){
   if(document.getElementById('mapView').style.display !== 'none'){
     renderMap();
   }
 }
-
 /* ---------- tabs ---------- */
 function setActiveTab(name){
   document.getElementById('tabWall').classList.toggle('active', name==='wall');
@@ -889,7 +859,6 @@ function setActiveTab(name){
 }
 document.getElementById('tabWall').addEventListener('click', ()=> setActiveTab('wall'));
 document.getElementById('tabMap').addEventListener('click', ()=> setActiveTab('map'));
-
 /* ---------- init ---------- */
 (async function init(){
   document.getElementById('grid').innerHTML = '<div class="loading-msg">loading your cookie log...</div>';
